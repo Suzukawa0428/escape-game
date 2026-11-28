@@ -348,14 +348,14 @@ placeholder="認証コード">
 
 const keywordMap={
 
-"1":"A",
-"2":"B",
-"3":"C",
-"4":"D",
-"5":"E",
-"6":"F",
-"7":"G",
-"8":"H"
+"ユズキカオル":"H",
+"2292211420":"N",
+"181":"O",
+"4":"T",
+"7209":"A",
+"6":"G",
+"7":"Y",
+"8":"45263157543"
 
 };
 
@@ -363,18 +363,24 @@ function checkPassword(){
 
 const pw=document.getElementById("pw").value;
 
+// 最終認証
+if(pw==="9"){
+    startFinalMessage();
+    return;
+}
+
 if(keywordMap[pw]){
 
-startLoading(keywordMap[pw]);
+    startLoading(keywordMap[pw]);
 
 }else{
 
-document.getElementById("message").innerHTML=
-`
-<div style="color:#ff6666;">
-万死に値します。
-</div>
-`;
+    document.getElementById("message").innerHTML=
+    `
+    <div style="color:#ff6666;">
+    万死に値します。
+    </div>
+    `;
 
 }
 
@@ -471,6 +477,140 @@ ${keyword}
 </div>
 
 </div>
+`;
+
+}
+
+},250);
+
+}
+
+function startFinalMessage(){
+
+let p=0;
+
+const stages=[
+"最高機密認証",
+"通信経路復元",
+"AIハヤト信号検出",
+"最終通信展開"
+];
+
+document.getElementById("message").innerHTML=
+`
+<div class="progress">
+
+最高機密認証
+
+<br><br>
+
+□□□□□□□□□□ 0%
+
+</div>
+`;
+
+const timer=setInterval(function(){
+
+p+=10;
+
+let stage=
+stages[
+Math.min(
+Math.floor(p/30),
+3
+)
+];
+
+let bar=
+"■".repeat(p/10)
++
+"□".repeat(10-p/10);
+
+document.getElementById("message").innerHTML=
+`
+<div class="progress">
+
+${stage}
+
+<br><br>
+
+${bar} ${p}%
+
+</div>
+`;
+
+if(p>=100){
+
+clearInterval(timer);
+
+document.getElementById("message").innerHTML=
+`
+<div class="access">
+
+✅ FINAL MESSAGE
+
+</div>
+
+<div style="
+font-size:34px;
+font-weight:bold;
+color:#00ffff;
+
+text-shadow:
+0 0 10px #00ffff,
+0 0 20px #00ffff,
+0 0 50px #00ffff;
+
+animation:flash 1.5s infinite alternate;
+">
+
+AIハヤト最終通信
+
+</div>
+
+<br>
+
+<div style="
+color:#90ee90;
+font-size:20px;
+line-height:2;
+">
+
+ここまで辿り着いた皆さんへ。
+
+<br><br>
+
+我々の任務は成功しました。
+
+<br>
+
+あなたたちは全ての暗号を解読し、
+
+最後の認証に到達しました。
+
+<br><br>
+
+殉職された先輩方の想いが、
+
+これから再生される通信記録の中にあります。
+
+<br><br>
+
+通信データ再生中・・・
+
+</div>
+
+<br>
+
+<audio
+controls
+autoplay
+style="width:100%;">
+
+<source src="別版儀礼局.mp3" type="audio/mpeg">
+
+</audio>
+
 `;
 
 }
