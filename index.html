@@ -518,6 +518,8 @@ if(p>=100){
 
 clearInterval(timer);
 
+document.body.classList.add("final-mode");
+
 document.getElementById("message").innerHTML=
 `
 <div class="access">
@@ -626,9 +628,17 @@ document.getElementById("message").innerHTML=
 </div>
 
 <div style="
-font-size:34px;
+font-size:38px;
 font-weight:bold;
-color:#00ffff;
+color:#fffacd;
+
+text-shadow:
+0 0 15px #fffacd,
+0 0 30px #ffe066,
+0 0 60px #ffe066;
+
+animation:flash 1s infinite alternate;
+">
 
 text-shadow:
 0 0 10px #00ffff,
