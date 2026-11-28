@@ -364,7 +364,7 @@ function checkPassword(){
 const pw=document.getElementById("pw").value;
 
 // 最終認証
-if(pw==="9"){
+if(pw==="タンゴハヤト"){
     startFinalMessage();
     return;
 }
@@ -377,9 +377,30 @@ if(keywordMap[pw]){
 
     document.getElementById("message").innerHTML=
     `
-    <div style="color:#ff6666;">
+    <div style="
+    color:#ff6666;
+    font-size:28px;
+    font-weight:bold;
+    text-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000;
+    ">
+
     万死に値します。
+
     </div>
+
+    <br>
+
+    <audio
+    controls
+    autoplay
+    style="width:100%;">
+
+        <source src="万死.mp4" type="audio/mpeg">
+
+    </audio>
+
     `;
 
 }
