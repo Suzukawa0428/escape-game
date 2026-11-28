@@ -277,8 +277,10 @@ margin-bottom:20px;
 
 .keyword{
 
-font-size:60px;
+font-size:clamp(40px,8vw,100px);
+
 font-weight:bold;
+
 color:#00ffff;
 
 text-shadow:
@@ -291,7 +293,7 @@ animation:flash 1s infinite alternate;
 word-break:break-all;
 
 }
-
+    
 @keyframes flash{
 
 from{
@@ -636,14 +638,6 @@ text-shadow:
 0 0 60px #ffe066;
 
 animation:flash 1s infinite alternate;
-">
-
-text-shadow:
-0 0 10px #00ffff,
-0 0 20px #00ffff,
-0 0 50px #00ffff;
-
-animation:flash 1.5s infinite alternate;
 ">
 
 最終通信
