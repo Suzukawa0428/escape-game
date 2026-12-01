@@ -404,62 +404,58 @@ placeholder="認証コード">
 const keywordMap={
 
 "ユズキカオル":"H",
-"2292211420":"N",
+"AAB":"N",
 "181":"O",
 "ADEBC":"T",
 "7209":"A",
-"6":"G",
+"3":"G",
 "チャーハン":"Y",
-"8":"45263157543"
 
 };
 
 function checkPassword(){
 
-const pw=document.getElementById("pw").value;
+    const pw=document.getElementById("pw").value;
 
-// 最終認証
-if(pw==="タンゴハヤト"){
-    startFinalMessage();
-    return;
-}
+    // 「8」なら暗号.pdfを開く
+    if(pw==="8"){
+        window.open("暗号.pdf","_blank");
+        return;
+    }
 
-if(keywordMap[pw]){
+    // 最終認証
+    if(pw==="タンゴハヤト"){
+        startFinalMessage();
+        return;
+    }
 
-    startLoading(keywordMap[pw]);
+    if(keywordMap[pw]){
+        startLoading(keywordMap[pw]);
+    }else{
+        document.getElementById("message").innerHTML=
+        `
+        <div style="
+        color:#ff6666;
+        font-size:28px;
+        font-weight:bold;
+        text-shadow:
+            0 0 10px #ff0000,
+            0 0 20px #ff0000;
+        ">
+        万死に値します。
+        </div>
 
-}else{
+        <br>
 
-    document.getElementById("message").innerHTML=
-    `
-    <div style="
-    color:#ff6666;
-    font-size:28px;
-    font-weight:bold;
-    text-shadow:
-        0 0 10px #ff0000,
-        0 0 20px #ff0000;
-    ">
-
-    万死に値します。
-
-    </div>
-
-    <br>
-
-    <audio
-    controls
-    autoplay
-    style="width:100%;">
-
-        <source src="万死.mp4" type="audio/mpeg">
-
-    </audio>
-
-    `;
-
-}
-
+        <audio
+        controls
+        autoplay
+        style="width:100%;">
+            <source src="万死.mp4" type="audio/mpeg">
+        </audio>
+        `;
+    }
+    
 }
 
 function startLoading(keyword){
