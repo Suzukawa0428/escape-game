@@ -418,10 +418,103 @@ function checkPassword(){
     const pw=document.getElementById("pw").value;
 
     // 「8」なら暗号.pdfを開く
-    if(pw==="8"){
-        window.open("暗号.pdf","_blank");
-        return;
-    }
+   if(pw==="8"){
+
+    let p=0;
+
+    const stages=[
+        "暗号鍵認証中",
+        "機密データ復元中",
+        "極秘ファイル検索中",
+        "閲覧権限付与"
+    ];
+
+    document.getElementById("message").innerHTML=
+    `
+    <div class="progress">
+    暗号鍵認証中
+
+    <br><br>
+
+    □□□□□□□□□□ 0%
+    </div>
+    `;
+
+    const timer=setInterval(function(){
+
+        p+=10;
+
+        let stage=
+        stages[
+            Math.min(
+                Math.floor(p/30),
+                3
+            )
+        ];
+
+        let bar=
+        "■".repeat(p/10)
+        +"□".repeat(10-p/10);
+
+        document.getElementById("message").innerHTML=
+        `
+        <div class="progress">
+
+        ${stage}
+
+        <br><br>
+
+        ${bar} ${p}%
+
+        </div>
+        `;
+        
+        if(p>=100){
+
+            clearInterval(timer);
+
+            document.getElementById("message").innerHTML=
+            `
+            <div class="access">
+
+            ✅ FILE DETECTED
+
+            </div>
+
+            <div style="
+            color:#90ee90;
+            font-size:24px;
+            line-height:2;
+            ">
+
+            機密ファイルを発見
+
+            <br><br>
+
+            ファイル名：
+            <span style="color:#00ffff;">
+            暗号.pdf
+            </span>
+
+            <br><br>
+
+            3秒後に自動展開します・・・
+
+            </div>
+            `;
+
+            setTimeout(function(){
+
+                window.open("暗号.pdf","_blank");
+
+            },3000);
+
+        }
+
+    },250);
+
+    return;
+}
 
     // 最終認証
     if(pw==="タンゴハヤト"){
