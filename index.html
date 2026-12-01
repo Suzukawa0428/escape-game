@@ -469,51 +469,48 @@ function checkPassword(){
         </div>
         `;
         
-        if(p>=100){
+       if(p>=100){
 
-            clearInterval(timer);
+    clearInterval(timer);
 
-            document.getElementById("message").innerHTML=
-            `
-            <div class="access">
+    document.getElementById("message").innerHTML=
+    `
+    <div class="access">
+    ✅ FILE DETECTED
+    </div>
 
-            ✅ FILE DETECTED
+    <div style="
+    color:#90ee90;
+    font-size:24px;
+    line-height:2;
+    ">
 
-            </div>
+    機密ファイルを発見
 
-            <div style="
-            color:#90ee90;
-            font-size:24px;
-            line-height:2;
-            ">
+    <br><br>
 
-            機密ファイルを発見
+    ファイル名：
+    <span style="color:#00ffff;">
+    暗号.pdf
+    </span>
 
-            <br><br>
+    <br><br>
 
-            ファイル名：
-            <span style="color:#00ffff;">
-            暗号.pdf
-            </span>
+    3秒後に自動展開します・・・
 
-            <br><br>
+    </div>
+    `;
 
-            3秒後に自動展開します・・・
+    setTimeout(function(){
+        window.location.href="暗号.pdf";
+    },3000);
 
-            </div>
-            `;
+}
 
-            setTimeout(function(){
+},250);
 
-    window.location.href = "暗号.pdf";
-
-},3000);
-
-        }
-
-    },250);
-
-    return;
+return;
+       
 }
 
     // 最終認証
